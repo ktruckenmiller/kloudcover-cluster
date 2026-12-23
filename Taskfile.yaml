@@ -1,20 +1,16 @@
 version: "3"
 
 tasks:
-  setup-env:
+  setup:
     cmds:
-      - python3 -m venv .venv
-      - source .venv/bin/activate
-      - pip install -r requirements.txt
-
-  setup-cdk:
-    cmds:
-      - |
-        if ! cdk --version; then
-          pip install aws-cdk.core
-        fi
+      - uv sync
 
   cdk-diff:
+    deps: [setup]
     cmds:
-      - source .venv/bin/activate
-      - cdk diff
+      - npx cdk diff {{.CLI_ARGS}}
+
+  cdk-synth:
+    deps: [setup]
+    cmds:
+      - npx cdk synth {{.CLI_ARGS}}
